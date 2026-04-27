@@ -18,6 +18,6 @@ class CategorySeeder extends Seeder
             ['cat_name' => 'Minuman', 'description' => 'Kategori Minuman'],
         ];
 
-        DB::table('categories')->insert($categories);
+        DB::table('categories')->upsert($categories, ['cat_name'], ['description']);
     }
 }
